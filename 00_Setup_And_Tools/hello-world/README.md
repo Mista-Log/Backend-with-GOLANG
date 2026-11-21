@@ -75,3 +75,11 @@ Uber, Cloudflare, Docker's own tooling).
   (`%s`, `%d`, `%v`, `%T`) are worth memorizing early, you'll use them constantly.
 - Remove the `import "fmt"` line and try to compile — see Go refuse, with a clear
   error. This "fail fast and loud" behavior is a running theme.
+
+
+## Try It Yourself
+- Change the string and re-run with `go run main.go`
+- Try `fmt.Printf("Hello, %s! You are %d.\n", "Gopher", 1)` — Go's `Printf` verbs
+  (`%s`, `%d`, `%v`, `%T`) are worth memorizing early, you'll use them constantly.
+- Remove the `import "fmt"` line and try to compile — see Go refuse, with a clear
+  error. This "fail fast and loud" behavior is a running theme.
