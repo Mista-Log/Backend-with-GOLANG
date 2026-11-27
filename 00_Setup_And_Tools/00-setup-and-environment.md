@@ -305,3 +305,29 @@ Full target list: `go tool dist list`
 
 You now have a working Go setup end to end. Next: the three projects, in increasing
 order of difficulty — **Hello World → Calculator CLI → File Organizer**.
+
+
+
+## 13. Cross Compilation
+
+This is one of Go's superpowers — no extra toolchain needed to target another OS/CPU:
+
+```
+┌────────────────────────────────────────────────────────────┐
+│              Cross-Compiling FROM macOS (M-series)          │
+│                                                               │
+│   GOOS=linux   GOARCH=amd64 go build -o app-linux    main.go│
+│   GOOS=windows GOARCH=amd64 go build -o app.exe      main.go│
+│   GOOS=darwin  GOARCH=arm64 go build -o app-mac-arm  main.go│
+│                                                               │
+│   Each command produces a NATIVE binary for that target —   │
+│   no Docker, no VM, no extra SDK required.                  │
+└────────────────────────────────────────────────────────────┘
+```
+
+Full target list: `go tool dist list`
+
+---
+
+You now have a working Go setup end to end. Next: the three projects, in increasing
+order of difficulty — **Hello World → Calculator CLI → File Organizer**.
