@@ -270,3 +270,42 @@ tx:
 		}
 	}
 }
+
+func runTransaction(reader *bufio.Reader, db *DB) {
+	tx := db.Begin()
+	fmt.Println("Transaction started — changes are LIVE immediately, but Rollback")
+	fmt.Println("will restore everything to how it was right now.")
+
+tx:
+	for {
+		fmt.Println("\n1) Set  2) List keys  3) Commit  4) Rollback")
+		choice := readLine(reader, "Transaction option: ")
+
+		switch choice {
+		case "1":
+			key := readLine(reader, "Key: ")
+			value := readLine(reader, "Value: ")
+			db.Set(key, value)
+			fmt.Println("Set (live).")
+
+		case "2":
+			for _, k := range db.SortedKeys() {
+				r := db.records[k]
+				fmt.Printf("  %-15s = %-20q v%d\n", k, r.Value, r.Version)
+			}
+
+		case "3":
+			tx.Commit()
+			fmt.Println("Committed.")
+			break tx
+
+		case "4":
+			tx.Rollback()
+			fmt.Println("Rolled back — database restored to pre-transaction state.")
+			break tx
+
+		default:
+			fmt.Println("Unknown option.")
+		}
+	}
+}
