@@ -56,15 +56,3 @@ throughout this module's integration tests). `testify` and `gomock`
 `go install go.uber.org/mock/mockgen@latest` yourself if you want to try
 the "Try It Yourself" suggestions that use them; the project itself only
 needs the standard library.*
-
-
-
-*Note: this module builds on Modules 00–13 — start there first if you
-haven't already, especially Module 06 (interfaces — mocking is implicit
-interface satisfaction, applied to tests) and Module 11 (`httptest`, used
-throughout this module's integration tests). `testify` and `gomock`
-(mentioned in the guide's Libraries section) are external packages — run
-`go get github.com/stretchr/testify` or
-`go install go.uber.org/mock/mockgen@latest` yourself if you want to try
-the "Try It Yourself" suggestions that use them; the project itself only
-needs the standard library.*
