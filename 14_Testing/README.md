@@ -56,3 +56,27 @@ throughout this module's integration tests). `testify` and `gomock`
 `go install go.uber.org/mock/mockgen@latest` yourself if you want to try
 the "Try It Yourself" suggestions that use them; the project itself only
 needs the standard library.*
+
+
+
+## Quick Reference: Running the Test Suite
+
+```bash
+cd test-banking-api
+
+go test ./...                                          # unit + table + integration tests
+go test -bench=. -benchmem ./bank/                        # benchmarks
+go test -fuzz=FuzzParseAmount -fuzztime=15s ./bank/          # fuzz for 15s
+go test -coverprofile=coverage.out ./... && \
+  go tool cover -html=coverage.out                             # coverage, as an HTML report
+```
+
+*Note: this module builds on Modules 00–13 — start there first if you
+haven't already, especially Module 06 (interfaces — mocking is implicit
+interface satisfaction, applied to tests) and Module 11 (`httptest`, used
+throughout this module's integration tests). `testify` and `gomock`
+(mentioned in the guide's Libraries section) are external packages — run
+`go get github.com/stretchr/testify` or
+`go install go.uber.org/mock/mockgen@latest` yourself if you want to try
+the "Try It Yourself" suggestions that use them; the project itself only
+needs the standard library.*
