@@ -1,10 +1,3 @@
-// Project 2: API Timeout
-//
-// Three real HTTP hops — client -> gateway -> downstream service, all local
-// via httptest — comparing a gateway handler that correctly PROPAGATES the
-// incoming request's context (so cancellation flows all the way down) against
-// one that doesn't (a real, common bug: using context.Background() for an
-// outbound call instead of deriving from the inbound request's context).
 package main
 
 import (
@@ -89,7 +82,7 @@ func startGateway(downstreamURL string, wg *sync.WaitGroup) *httptest.Server {
 		defer wg.Done()
 		start := time.Now()
 
-		ctx := context.Background() // 🐛 THE BUG — ignores r.Context() entirely
+		ctx := context.Background()
 
 		status, err := callDownstream(ctx, downstreamURL)
 		elapsed := time.Since(start)
@@ -99,7 +92,7 @@ func startGateway(downstreamURL string, wg *sync.WaitGroup) *httptest.Server {
 		}
 		fmt.Printf("  [gateway/buggy] downstream responded (%d) after %v — but the client gave up LONG before this (see below)\n",
 			status, elapsed.Round(time.Millisecond))
-		fmt.Fprint(w, "ok") // almost certainly writing to a client that's already gone
+		fmt.Fprint(w, "ok")
 	})
 
 	return httptest.NewServer(mux)
@@ -132,9 +125,6 @@ func main() {
 	gateway := startGateway(downstream.URL, &handlerWG)
 	defer gateway.Close()
 
-	// Deliberately short — shorter than downstream's 300ms delay, so the
-	// CLIENT always gives up first on both paths. What differs is whether
-	// the SERVER-SIDE handler notices and stops too.
 	const clientBudget = 100 * time.Millisecond
 
 	fmt.Println("=== Calling the CORRECT gateway endpoint (propagates r.Context()) ===")
@@ -145,7 +135,7 @@ func main() {
 
 	fmt.Println("\nBoth client calls have already returned. Waiting to see what the")
 	fmt.Println("server-side handlers do next (this is the part that matters)...")
-	handlerWG.Wait() // block until BOTH handlers have actually finished server-side
+	handlerWG.Wait()
 
 	fmt.Println("\n=== Summary ===")
 	fmt.Println("The CORRECT handler's downstream call was cancelled almost immediately")
