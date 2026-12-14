@@ -9,7 +9,6 @@ import (
 	_ "modernc.org/sqlite"
 )
 
-//go:embed migrations/*.sql
 var migrationsFS embed.FS
 
 func openDB(path string) (*sqlx.DB, error) {

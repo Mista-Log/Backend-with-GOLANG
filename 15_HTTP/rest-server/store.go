@@ -12,9 +12,6 @@ type Task struct {
 	Done  bool   `json:"done"`
 }
 
-// TaskStore is a plain map protected by an RWMutex (Module 12) — reads
-// (listing, getting) can happen concurrently; writes (create/update/delete)
-// need exclusive access.
 type TaskStore struct {
 	mu     sync.RWMutex
 	tasks  map[int]*Task

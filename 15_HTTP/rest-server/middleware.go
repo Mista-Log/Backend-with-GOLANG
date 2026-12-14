@@ -6,9 +6,6 @@ import (
 	"time"
 )
 
-// chain applies middlewares in the order LISTED, so the first one in the
-// list is OUTERMOST (runs first on the way in, last on the way out) —
-// matching the guide's Section 4 diagram exactly.
 func chain(h http.Handler, mws ...func(http.Handler) http.Handler) http.Handler {
 	for i := len(mws) - 1; i >= 0; i-- {
 		h = mws[i](h)
@@ -16,9 +13,6 @@ func chain(h http.Handler, mws ...func(http.Handler) http.Handler) http.Handler 
 	return h
 }
 
-// requestIDMiddleware tags every request with a unique ID, both as a
-// response header (so a browser dev-tools user or client library can see
-// it) and available to later middleware/handlers for correlated logging.
 func requestIDMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		id := randomToken()[:8]
@@ -27,8 +21,6 @@ func requestIDMiddleware(next http.Handler) http.Handler {
 	})
 }
 
-// loggingMiddleware times the ENTIRE remaining chain — everything inside
-// it, including CORS and auth checks, counts toward the logged duration.
 func loggingMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
@@ -37,10 +29,6 @@ func loggingMiddleware(next http.Handler) http.Handler {
 	})
 }
 
-// recoverMiddleware is OUTERMOST in main.go's chain — it must wrap
-// EVERYTHING else, since a panic anywhere inside any inner middleware or
-// handler needs to be caught here, exactly like Module 08's panic/recover
-// guidance: this is a genuine system boundary.
 func recoverMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		defer func() {
@@ -53,9 +41,6 @@ func recoverMiddleware(next http.Handler) http.Handler {
 	})
 }
 
-// corsMiddleware implements Section 8's preflight handling. allowedOrigin
-// is configurable so a real deployment can restrict it to a known frontend
-// domain instead of "*".
 func corsMiddleware(allowedOrigin string) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -74,9 +59,6 @@ func corsMiddleware(allowedOrigin string) func(http.Handler) http.Handler {
 	}
 }
 
-// authMiddleware protects mutating routes (POST/PUT/DELETE) by requiring a
-// valid session cookie — GET requests pass through untouched, so the API
-// stays browsable without logging in first.
 func authMiddleware(sessions *SessionStore) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

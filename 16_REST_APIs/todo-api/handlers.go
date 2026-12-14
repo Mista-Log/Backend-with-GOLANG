@@ -7,9 +7,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// CreateTodoRequest and UpdateTodoRequest use Gin's `binding` tags —
-// go-playground/validator runs automatically inside ShouldBindJSON,
-// exactly as described in the guide's Validation section.
 type CreateTodoRequest struct {
 	Title string `json:"title" binding:"required,min=1,max=200"`
 }
@@ -31,15 +28,6 @@ type PaginatedResponse struct {
 	TotalPages int     `json:"totalPages"`
 }
 
-// listTodos godoc
-// @Summary      List todos
-// @Description  Returns a paginated list of todos
-// @Tags         todos
-// @Produce      json
-// @Param        page   query     int  false  "Page number (default 1)"
-// @Param        limit  query     int  false  "Items per page (default 10)"
-// @Success      200    {object}  PaginatedResponse
-// @Router       /todos [get]
 func listTodos(store *TodoStore) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		page, err := strconv.Atoi(c.DefaultQuery("page", "1"))
@@ -64,14 +52,6 @@ func listTodos(store *TodoStore) gin.HandlerFunc {
 	}
 }
 
-// getTodo godoc
-// @Summary      Get a todo by ID
-// @Tags         todos
-// @Produce      json
-// @Param        id   path      int  true  "Todo ID"
-// @Success      200  {object}  Todo
-// @Failure      404  {object}  map[string]string
-// @Router       /todos/{id} [get]
 func getTodo(store *TodoStore) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		id, err := strconv.Atoi(c.Param("id"))

@@ -9,12 +9,6 @@ import (
 	"inventory/models"
 )
 
-// FakeProductRepository satisfies the SAME ProductRepository interface as
-// SQLiteProductRepository, but holds everything in memory — no database,
-// no setup, instant. This is Module 14's mocking pattern applied to a real
-// data layer: business logic written against ProductRepository can run
-// against this in tests, and the real one in production, with ZERO code
-// changes to the logic itself.
 type FakeProductRepository struct {
 	mu       sync.Mutex
 	products map[int]*models.Product

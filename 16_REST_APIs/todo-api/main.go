@@ -1,9 +1,3 @@
-// Todo API — built with Gin, covering CRUD, request validation via
-// `binding` struct tags, offset-based pagination, and Swagger/OpenAPI
-// annotations (see each handler's godoc comment in handlers.go).
-//
-// Run with: go mod tidy && go run .
-// (go mod tidy needs internet access to fetch Gin — see README.md)
 package main
 
 import (
@@ -18,9 +12,6 @@ func main() {
 	store.Create("Add Swagger docs")
 	store.Create("Ship the Todo API")
 
-	// gin.Default() includes Logger and Recovery middleware BUILT IN —
-	// the same logging/panic-recovery concepts from Module 15's guide,
-	// provided out of the box instead of hand-written.
 	r := gin.Default()
 
 	r.GET("/todos", listTodos(store))

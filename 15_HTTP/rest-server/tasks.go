@@ -12,8 +12,7 @@ type taskRequest struct {
 }
 
 func writeJSON(w http.ResponseWriter, status int, body any) {
-	// Header().Set MUST happen before WriteHeader — Module 15's Response
-	// section, section 3's "one-way door" diagram.
+
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	json.NewEncoder(w).Encode(body)
