@@ -1,7 +1,3 @@
-// Package repository holds ADAPTERS implementing the domain layer's ports.
-// This one is in-memory — swap it for a real database-backed
-// implementation (Module 17's patterns) with zero changes to the service
-// or transport layers, since both depend only on domain.OrderRepository.
 package repository
 
 import (

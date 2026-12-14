@@ -1,8 +1,3 @@
-// Package service holds USE CASES — application-specific orchestration
-// sitting one ring out from domain in the Clean Architecture diagram. It
-// depends on domain.OrderRepository (the interface, injected in via the
-// constructor — Dependency Injection, the guide's section), never on any
-// concrete adapter.
 package service
 
 import (
