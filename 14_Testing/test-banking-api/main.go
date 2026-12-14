@@ -1,7 +1,3 @@
-// Runs the bank HTTP API for manual exploration. The actual point of this
-// project is the test suite in bank/ — run `go test ./...` from this
-// directory to see it. This file just lets you poke at the same API with
-// curl if you want to.
 package main
 
 import (
