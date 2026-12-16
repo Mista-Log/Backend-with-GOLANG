@@ -55,13 +55,3 @@ func (r *InMemoryOrderRepository) List(ctx context.Context) ([]*domain.Order, er
 	}
 	return out, nil
 }
-
-func (r *InMemoryOrderRepository) List(ctx context.Context) ([]*domain.Order, error) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	out := make([]*domain.Order, 0, len(r.orders))
-	for _, o := range r.orders {
-		out = append(out, o)
-	}
-	return out, nil
-}
