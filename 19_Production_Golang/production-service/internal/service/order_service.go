@@ -64,3 +64,19 @@ func (s *OrderService) CancelOrder(ctx context.Context, id int) error {
 	s.logger.Info("order cancelled", "orderID", id)
 	return nil
 }
+
+func (s *OrderService) CancelOrder(ctx context.Context, id int) error {
+	order, err := s.repo.Get(ctx, id)
+	if err != nil {
+		return err
+	}
+	if err := order.Cancel(); err != nil { // the business RULE lives on the entity itself (domain/order.go)
+		s.logger.Warn("order cancellation rejected", "orderID", id, "reason", err)
+		return err
+	}
+	if err := s.repo.Update(ctx, order); err != nil {
+		return err
+	}
+	s.logger.Info("order cancelled", "orderID", id)
+	return nil
+}
