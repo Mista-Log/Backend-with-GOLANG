@@ -90,8 +90,8 @@ func (s *PaymentService) WasCharged(orderID string) bool {
 }
 
 type InventoryService struct {
-	stock     map[string]int
-	reserved  map[string]int // orderID -> quantity reserved
+	stock    map[string]int
+	reserved map[string]int // orderID -> quantity reserved
 }
 
 func NewInventoryService(initialStock map[string]int) *InventoryService {
@@ -115,6 +115,28 @@ func (s *InventoryService) Release(orderID, sku string) error {
 	s.stock[sku] += qty
 	delete(s.reserved, orderID)
 	return nil
+}
+
+// BuildOrderSaga wires the three services above into the guide's
+// place-order/charge-payment/reserve-stock saga, ready to hand to Run.
+func BuildOrderSaga(orders *OrderService, payments *PaymentService, inventory *InventoryService, orderID, sku string, qty int, amount int64) []Step {
+	return []Step{
+		{
+			Name: "place order",
+			Do:   func(ctx context.Context) error { return orders.PlaceOrder(orderID) },
+			Undo: func(ctx context.Context) error { return orders.CancelOrder(orderID) },
+		},
+		{
+			Name: "charge payment",
+			Do:   func(ctx context.Context) error { return payments.Charge(orderID, amount) },
+			Undo: func(ctx context.Context) error { return payments.Refund(orderID) },
+		},
+		{
+			Name: "reserve stock",
+			Do:   func(ctx context.Context) error { return inventory.Reserve(orderID, sku, qty) },
+			Undo: func(ctx context.Context) error { return inventory.Release(orderID, sku) },
+		},
+	}
 }
 
 // BuildOrderSaga wires the three services above into the guide's
