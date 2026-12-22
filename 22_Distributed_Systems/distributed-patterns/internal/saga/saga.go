@@ -138,3 +138,25 @@ func BuildOrderSaga(orders *OrderService, payments *PaymentService, inventory *I
 		},
 	}
 }
+
+// BuildOrderSaga wires the three services above into the guide's
+// place-order/charge-payment/reserve-stock saga, ready to hand to Run.
+func BuildOrderSaga(orders *OrderService, payments *PaymentService, inventory *InventoryService, orderID, sku string, qty int, amount int64) []Step {
+	return []Step{
+		{
+			Name: "place order",
+			Do:   func(ctx context.Context) error { return orders.PlaceOrder(orderID) },
+			Undo: func(ctx context.Context) error { return orders.CancelOrder(orderID) },
+		},
+		{
+			Name: "charge payment",
+			Do:   func(ctx context.Context) error { return payments.Charge(orderID, amount) },
+			Undo: func(ctx context.Context) error { return payments.Refund(orderID) },
+		},
+		{
+			Name: "reserve stock",
+			Do:   func(ctx context.Context) error { return inventory.Reserve(orderID, sku, qty) },
+			Undo: func(ctx context.Context) error { return inventory.Release(orderID, sku) },
+		},
+	}
+}
