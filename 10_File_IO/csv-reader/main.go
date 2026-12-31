@@ -1,11 +1,3 @@
-// Project 2: CSV Reader
-//
-// Generates a sample employee CSV, reads it as a STREAM (row by row, via
-// encoding/csv wrapped around a bufio.Reader) rather than loading it all at
-// once, filters rows matching a department, and writes the filtered result
-// to a new CSV — through the same temp-file-then-rename safe-write pattern
-// as the Log Parser project, plus an explicit permissions check on the
-// output directory.
 package main
 
 import (
@@ -64,8 +56,8 @@ func readEmployeesStreaming(path string) ([]Employee, error) {
 		row, err := reader.Read()
 		if err != nil {
 			if errors.Is(err, io.EOF) { // encoding/csv returns io.EOF at the true end —
-				break                     // this is the errors.Is habit from Module 08,
-			}                              // more robust than comparing error strings
+				break // this is the errors.Is habit from Module 08,
+			} // more robust than comparing error strings
 			return employees, fmt.Errorf("reading row: %w", err)
 		}
 
