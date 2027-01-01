@@ -30,11 +30,6 @@ Amara Chukwu,Engineering,110000
 	return os.WriteFile(path, []byte(content), 0644)
 }
 
-// readEmployeesStreaming reads row by row using csv.Reader.Read() in a
-// loop, instead of csv.Reader.ReadAll() — the STREAMING approach from the
-// guide's section 6, so a very large CSV never needs to fit entirely in
-// memory. Wrapping os.Open's *os.File in a bufio.Reader first means every
-// underlying read is buffered too (section 7), not just line-by-line.
 func readEmployeesStreaming(path string) ([]Employee, error) {
 	f, err := os.Open(path)
 	if err != nil {
@@ -75,8 +70,6 @@ func readEmployeesStreaming(path string) ([]Employee, error) {
 	return employees, nil
 }
 
-// indexColumns maps column NAME to column INDEX, so row access doesn't
-// depend on a fixed column order — a more robust habit than row[0], row[1]...
 func indexColumns(header []string) map[string]int {
 	idx := make(map[string]int, len(header))
 	for i, name := range header {
@@ -95,9 +88,6 @@ func filterByDepartment(employees []Employee, department string) []Employee {
 	return out
 }
 
-// writeEmployeesCSV writes through the SAME safe-write pattern as the Log
-// Parser project: temp file, buffered csv.Writer, explicit Flush, explicit
-// permissions, then an atomic os.Rename into the real path.
 func writeEmployeesCSV(path string, employees []Employee) error {
 	outDir := filepath.Dir(path)
 	// os.MkdirAll is a no-op if outDir already exists with compatible
